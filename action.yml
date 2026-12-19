@@ -1,0 +1,30 @@
+name: Lint GitHub Workflows
+description: Check GitHub Actions workflows with actionlint and annotate every finding.
+author: CruxStack
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  working-directory:
+    description: Repository directory, relative to the workspace.
+    default: "."
+  workflow-files:
+    description: Workflow files to check, one per line. Defaults to every workflow in `.github/workflows`.
+  actionlint-config:
+    description: actionlint config file, relative to the working directory. Defaults to `.github/actionlint.yaml` when present.
+  actionlint-ignore:
+    description: Go regular expressions of findings to ignore, one per line.
+  actionlint-shellcheck:
+    description: Check `run:` scripts with shellcheck when it is installed.
+    default: "true"
+
+outputs:
+  issue-count:
+    description: Number of findings.
+  issues:
+    description: JSON array of `{message, file, line, column, endColumn, kind}`.
+
+runs:
+  using: node24
+  main: dist/main.js
